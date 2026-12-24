@@ -79,7 +79,7 @@ src/main/
 
 ## Database Schema
 
-Managed by Flyway migrations (`V1__init.sql` + `V2__add_indexes.sql`):
+Managed by Flyway migrations (`V1__init.sql`):
 
 | Table | Purpose | Key Columns & Constraints |
 | :--- | :--- | :--- |
@@ -89,7 +89,7 @@ Managed by Flyway migrations (`V1__init.sql` + `V2__add_indexes.sql`):
 | **`show_seats`** | Lockable per-show seat inventory | `id` (PK), `shows_id` (FK), `seat_number`, `category`, `price`, `status`, `locked_by` (FK), `lock_expires_at`, `UNIQUE (shows_id, seat_number)` |
 | **`booking_history`** | Permanent seat & price snapshot | `(booking_id, show_seat_id)` (PK), `price` |
 
-### Indexes (`V2__add_indexes.sql`)
+### Indexes 
 - `idx_bookings_pending_expires` — partial index on `bookings (expires_at) WHERE status = 'PENDING'` for fast expiration sweeps.
 - `idx_bookings_user_id`, `idx_bookings_shows_id` — foreign-key lookup indexes on `bookings`.
 - `idx_show_seats_locked_by` — partial index on `show_seats (locked_by) WHERE locked_by IS NOT NULL` for confirm/cancel/expiry updates.
