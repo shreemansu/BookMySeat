@@ -1,0 +1,16 @@
+services:
+  book-my-seat-postgres:
+    image: postgres:16
+    container_name: book-my-seat-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: bookmyseat
+    ports:
+         - "5438:5432"
+    volumes:
+          - book-my-seat-pgdata:/var/lib/postgresql/data
+
+volumes:
+  book-my-seat-pgdata:
